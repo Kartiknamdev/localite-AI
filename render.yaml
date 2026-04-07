@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: localite-ai-backend
+    env: python
+    rootDir: backend
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.10
+      - key: POTHOLE_MODEL_PATH
+        value: models/pothole.pt
+      - key: GARBAGE_MODEL_PATH
+        value: models/garbage.pt
+      - key: POTHOLE_MODEL_MIN_CONF
+        value: "0.45"
+      - key: GARBAGE_MODEL_MIN_CONF
+        value: "0.75"
+      - key: MODEL_DECISION_MARGIN
+        value: "0.12"
+      - key: LOCALITE_FROM_EMAIL
+        value: noreply@localite.local
