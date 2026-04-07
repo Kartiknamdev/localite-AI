@@ -1,0 +1,15 @@
+CREATE TABLE IF NOT EXISTS reports (
+  id SERIAL PRIMARY KEY,
+  tracking_id VARCHAR(40) UNIQUE NOT NULL,
+  issue_type VARCHAR(80) NOT NULL,
+  confidence NUMERIC(5,4) NOT NULL,
+  severity VARCHAR(20) NOT NULL,
+  area_type VARCHAR(80) NOT NULL,
+  summary TEXT NOT NULL,
+  complaint_text TEXT NOT NULL,
+  email_subject VARCHAR(255) NOT NULL,
+  suggested_authority VARCHAR(255) NOT NULL,
+  status VARCHAR(40) NOT NULL,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
